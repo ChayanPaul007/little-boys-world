@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Boy's World</title>
+<meta name="description" content="A scrolling film about a boy who discovers the world, paints his own, and comes home.">
+<!-- Family photographs: asks search engines to stay away. Remove this line if you want the site to be found. -->
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#28504f">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="fonts/klee-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* Choose the version before anything is drawn: the moving film, or the still picture book. */
+  (function () {
+    var q = new URLSearchParams(location.search), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var still = q.has('still') || (calm && !q.has('film'));
+    document.documentElement.className = still ? 'still' : 'moving';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#gallery">Skip to the photographs and paintings</a>
+
+<main>
+  <section id="film" aria-label="The film">
+    <div class="stage">
+      <canvas id="screen" role="img" aria-label="An animated crayon film. A boy steps out of his photograph, does yoga at sunrise, reads, swims and runs, paints a hummingbird, runs through his own paintings, and steps into a photograph with his parents."></canvas>
+
+      <header class="title">
+        <h1>A Little Boy&rsquo;s World</h1>
+      </header>
+      <div class="start">
+        <button type="button" class="big" data-play>Play the film</button>
+        <p>or scroll at your own pace</p>
+      </div>
+
+      <div class="captions" aria-live="off"></div>
+
+      <div class="finale">
+        <button type="button" class="big" data-replay>Watch again</button>
+        <a class="big" href="#gallery">See his paintings</a>
+      </div>
+
+      <a class="to-gallery" href="#gallery"><span>Gallery</span></a>
+      <nav class="chapters" aria-label="Chapters"></nav>
+      <p class="chapter-name" aria-hidden="true"></p>
+      <button type="button" class="play" data-play aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C8.9 3.9 8 4.4 8 5.2z"/><path class="i-pause" d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z"/></svg></button>
+      <p class="loading" role="status">Loading the next scene</p>
+    </div>
+  </section>
+
+  <section id="book" aria-label="The picture book version">
+    <header><h1>A Little Boy&rsquo;s World</h1></header>
+    <h2>A little boy with big dreams</h2>
+    <figure><img src="assets/photo-boy.jpg" width="963" height="1546" alt="The boy in a rust-orange outfit, standing beside a tall orange rhino mascot on a lawn."></figure>
+    <figure><img loading="lazy" src="assets/stills/1.webp" width="800" height="1000" alt="Drawn in crayon, he has stepped out of the photograph and looks up at a hummingbird."><figcaption>What shall I discover today?</figcaption></figure>
+    <h2>Exploring his world</h2>
+    <figure><img loading="lazy" src="assets/stills/2.webp" width="800" height="1000" alt="He balances in tree pose in a flower garden at sunrise."><figcaption>How still can I be?</figcaption></figure>
+    <figure><img loading="lazy" src="assets/stills/3.webp" width="800" height="1000" alt="At his desk, a rocket, stars, a planet, a dinosaur and a whale rise out of an open book."><figcaption>What is hiding in here?</figcaption></figure>
+    <figure><img loading="lazy" src="assets/stills/4.webp" width="800" height="1000" alt="He swims at the surface of bright blue water with a crayon whale below him."><figcaption>How deep does the blue go?</figcaption></figure>
+    <figure><img loading="lazy" src="assets/stills/5.webp" width="800" height="1000" alt="He runs through green hills and blossom trees behind the hummingbird."><figcaption>How fast is the wind?</figcaption></figure>
+    <h2>A world of imagination</h2>
+    <figure><img loading="lazy" src="assets/stills/6.webp" width="800" height="1000" alt="With a huge brush he paints his hummingbird, and the paint spreads over the page."><figcaption>What if I paint it myself?</figcaption></figure>
+    <h2>Memories come alive</h2>
+    <figure><img loading="lazy" src="assets/stills/7.webp" width="800" height="1000" alt="He runs along the shore of his moonlit sea painting."><figcaption>So I ran right through the night,</figcaption></figure>
+    <figure><img loading="lazy" src="assets/stills/8.webp" width="800" height="1000" alt="He runs beneath the blue giraffe from his painting."><figcaption>said good morning to a giraffe,</figcaption></figure>
+    <figure><img loading="lazy" src="assets/stills/9.webp" width="800" height="1000" alt="He runs past the deer in his golden wood."><figcaption>shared the woods with a deer,</figcaption></figure>
+    <figure><img loading="lazy" src="assets/stills/10.webp" width="800" height="1000" alt="He runs beside the elephant from his painting."><figcaption>and walked with an elephant.</figcaption></figure>
+    <h2>Home, where love begins</h2>
+    <figure><img loading="lazy" src="assets/stills/11.webp" width="800" height="1000" alt="On the sunset jetty he runs towards his drawn parents, who hold out their arms."></figure>
+    <figure><img loading="lazy" src="assets/photo-family.jpg" width="1350" height="1800" alt="The boy standing between his parents in front of pink drapes and sunflowers."><figcaption>Of all the worlds I explore, my favourite is the one where you are.</figcaption></figure>
+  </section>
+
+  <section id="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">His photographs and paintings</h2>
+    <img class="signature" src="assets/signature-ink.png" width="378" height="128" alt="His signature: Saikat">
+    <ul class="wall"></ul>
+    <p class="links"><a href="#film" data-replay>Watch the film again</a> <a class="swap-still" href="?still">See it without movement</a> <a class="swap-film" href="?film">See the moving film</a></p>
+  </section>
+</main>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="bar"><h3 id="viewer-title"></h3><button type="button" class="close" aria-label="Close">Close</button></div>
+  <img alt="">
+  <div class="bar foot"><button type="button" class="prev">Previous</button><button type="button" class="orig"></button><button type="button" class="next">Next</button></div>
+</dialog>
+
+<script src="js/figure.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/film.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# The untouched originals never go into git.
+photos-originals/
+tools/art/work/
+.DS_Store
+node_modules/

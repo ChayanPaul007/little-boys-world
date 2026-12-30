@@ -1,0 +1,5 @@
+// Takes pictures of the real page at any point in the story.
+// npm install playwright, then: node tools/capture.cjs out- 390 844 2 0 9 24   (prefix, width, height, sharpness, story positions)
+const {chromium}=require('playwright');const cp=require('child_process');(async()=>{const [,,out,w,h,d,...bs]=process.argv;const port=8200+Math.floor(Math.random()*700);const srv=cp.spawn('python3',['-m','http.server',''+port,'-d',require('path').join(__dirname,'..')],{stdio:'ignore'});await new Promise(r=>setTimeout(r,600));
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const c=await b.newContext({viewport:{width:+w,height:+h},deviceScaleFactor:+d});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://localhost:${port}/?capture&film`);await p.addStyleTag({content:'*{transition:none!important}'});
+for(const x of bs){const [q,name]=x.split(':');await p.evaluate(q=>capture(q,q*1.37+2),+q);await p.waitForTimeout(60);await p.screenshot({path:`${out}${name||q}.png`})}await b.close();srv.kill()})()
